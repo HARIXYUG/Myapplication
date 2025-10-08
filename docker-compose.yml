@@ -1,0 +1,19 @@
+version: '3'
+services:
+  user-service:
+    build: ./User-service
+    ports:
+      - "3001:3000"
+    networks:
+      - app-network
+
+  Product-service:
+    build: ./Product-service
+    ports:
+      - "3002:3000"
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge
